@@ -37,10 +37,15 @@ En lugar de exigir costosas electroválvulas o reemplazar la infraestructura hid
 | :---: | :---: | :---: | :---: |
 | <img src="docs/screenshots/movil-dashboard.png" width="200" alt="Dashboard móvil con espejo OLED" /> | <img src="docs/screenshots/movil-valvula-trabajador.png" width="200" alt="Vista simplificada de válvula manual" /> | <img src="docs/screenshots/movil-alertas.png" width="200" alt="Centro de alertas autónomas" /> | <img src="docs/screenshots/movil-ia-gemini.png" width="200" alt="Asistente hídrico con Google Gemini" /> |
 
-### Prototipo Físico IoT y Arquitectura
-| Prototipo ESP32 + Banco Hidráulico | Arquitectura en 3 Capas |
-| :---: | :---: |
-| <img src="docs/screenshots/hardware-prototipo.jpg" width="420" alt="Prototipo físico ESP32 con OLED y sensores" /> | <img src="docs/screenshots/arquitectura-3-capas.png" width="420" alt="Diagrama de arquitectura en 3 capas de SIROD" /> |
+### Prototipo Físico IoT
+<div align="center">
+  <img src="docs/screenshots/hardware-prototipo.jpg" width="520" alt="Prototipo físico ESP32 con pantalla OLED y sensores" />
+</div>
+
+### Arquitectura en 3 Capas
+<div align="center">
+  <img src="docs/screenshots/arquitectura-3-capas.png" width="100%" alt="Diagrama horizontal de arquitectura en 3 capas de SIROD" />
+</div>
 
 ---
 
