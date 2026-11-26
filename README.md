@@ -106,28 +106,48 @@ En lugar de depender de actuadores solenoides costosos, el firmware y `alertEngi
 ## 📂 Estructura del Proyecto
 
 ```text
-sirod-iot-smart-irrigation/
-├── App.js                         # Orquestador global, navegación responsiva y control de sesión
-├── app.json                       # Configuración de Expo (Android, iOS y Web)
-├── firebase.json                  # Reglas de despliegue estático en Firebase Hosting (dist/)
-├── .env.example                   # Plantilla segura de variables de entorno
-├── LICENSE                        # Licencia del proyecto
-├── docs/
-│   └── screenshots/               # Capturas Web, Móvil, hardware y diagramas del README
-├── firmware/                      # (Opcional) Código MicroPython del ESP32
-│   ├── main.py                    # Lectura de sensores, histéresis, OLED y ciclo PUT/GET
-│   └── config.example.py          # Plantilla de credenciales Wi-Fi y endpoint RTDB
+sirod-riego-iot-app/
+├── App.js                             # Orquestador global, navegación y control de sesión
+├── index.js                           # Punto de entrada de Expo
+├── app.json                           # Configuración multiplataforma (Android, iOS y Web)
+├── metro.config.js                    # Configuración del bundler Metro
+├── firebase.json                      # Configuración de despliegue en Firebase Hosting
+├── .firebaserc                        # Proyecto vinculado de Firebase
+├── .env.example                       # Plantilla segura de variables de entorno
+├── LICENSE                            # Licencia del proyecto
+├── assets/                            # Íconos y splash screens de la aplicación
+├── docs/screenshots/                  # Capturas Web, Móvil, prototipo físico y arquitectura
 └── src/
-    ├── components/                # Tarjetas KPI, espejo OLED, gráficas SVG y navegación adaptativa
-    ├── context/                   # Estado global de tema (claro/oscuro) y sesión RBAC
+    ├── components/
+    │   ├── charts/TelemetryChart.js   # Gráficas SVG interactivas de telemetría (24H/7D/30D)
+    │   ├── common/                    # FormattedText, KpiCard y StatusBadge
+    │   └── layout/                    # AppShell y HeaderBar responsivos
+    ├── config/
+    │   └── firebaseConfig.js          # Inicialización de Firebase Auth y Realtime Database
+    ├── data/
+    │   ├── cropProfiles.js            # Perfiles de humedad para zonas de la UNIAJC Sede Sur
+    │   └── mockData.js                # Datos de respaldo y pruebas locales
     ├── hooks/
-    │   └── useSirod.js            # Suscripción en tiempo real a Firebase RTDB y estados del nodo
-    ├── screens/                   # Dashboard, Operación Válvula, Alertas, Historial/CSV, IA y Admin
+    │   ├── useResponsive.js           # Adaptación de interfaz para móvil y escritorio
+    │   └── useSirod.js                # Suscripción en vivo a Firebase RTDB y estados del ESP32
+    ├── screens/
+    │   ├── WelcomeScreen.js           # Bienvenida, selector de tema y acceso Invitado
+    │   ├── LoginScreen.js             # Inicio de sesión institucional con Firebase Auth
+    │   ├── DashboardScreen.js         # Semáforo, espejo OLED, 4 KPIs y gráficas
+    │   ├── ControlScreen.js           # Operación de válvula manual y confirmaciones en campo
+    │   ├── AlertasScreen.js           # Alertas activas e historial del agente autónomo
+    │   ├── HistorialScreen.js         # KPIs hídricos, bitácoras por rol y exportación CSV
+    │   ├── AsistenteIAScreen.js       # Chat cognitivo con Google Gemini API
+    │   └── ConfiguracionScreen.js     # Gestión multizona, calibración ADC remota y usuarios RBAC
     ├── services/
-    │   ├── alertEngine.js         # Agente autónomo reactivo (6 reglas de anomalía e histéresis)
-    │   ├── firebaseConfig.js      # Inicialización de Firebase Auth y Realtime Database
-    │   └── geminiService.js       # Integración REST con Google Gemini API y respaldo local
-    └── utils/                     # Permisos RBAC, filtrado DCU y exportador CSV
+    │   ├── alertEngine.js             # Motor autónomo reactivo (6 reglas de anomalía)
+    │   ├── authService.js             # Autenticación y control de sesión
+    │   ├── geminiService.js           # Cliente REST de Google Gemini + respaldo local
+    │   ├── sirodService.js            # Operaciones CRUD, telemetría y bitácoras en RTDB
+    │   └── userService.js             # Administración de cuentas y roles (RBAC)
+    └── theme/
+        ├── ThemeContext.js            # Motor global de Modo Claro y Modo Oscuro
+        └── colors.js                  # Paletas de alto contraste para exteriores
 ```
 
 ---
