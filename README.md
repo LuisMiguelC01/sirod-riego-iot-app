@@ -137,7 +137,7 @@ sirod-iot-smart-irrigation/
 ### 1. Clonar el repositorio e instalar dependencias
 ```bash
 git clone [https://github.com/LuisMiguelC01/sirod-riego-iot-app.git](https://github.com/LuisMiguelC01/sirod-riego-iot-app.git)
-cd sirod-iot-smart-irrigation
+cd sirod-riego-iot-app
 npm install
 ```
 
